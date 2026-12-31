@@ -1549,7 +1549,23 @@ footer p { margin: 0; }
     }
     poster.scrollTop = 0;
     document.title = w.title + ' · New Light Visuals';
+    fitTitle();
   }
+  /* Shrink the poster title when one long word would otherwise break mid-word on a narrow sheet */
+  function fitTitle() {
+    var t = $('s-title');
+    t.style.fontSize = '';
+    var avail = t.clientWidth;
+    if (!avail) return;
+    var probe = document.createElement('span');
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+    t.appendChild(probe);
+    var widest = 0;
+    t.firstChild.nodeValue.split(/\s+/).forEach(function (word) { probe.textContent = word; widest = Math.max(widest, probe.offsetWidth); });
+    t.removeChild(probe);
+    if (widest > avail) t.style.fontSize = Math.floor(parseFloat(getComputedStyle(t).fontSize) * avail / widest) + 'px';
+  }
+  window.addEventListener('resize', function () { if (!poster.hidden) fitTitle(); });
   function stripHash() {
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
