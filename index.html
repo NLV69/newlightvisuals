@@ -1563,9 +1563,10 @@ footer p { margin: 0; }
     var widest = 0;
     t.firstChild.nodeValue.split(/\s+/).forEach(function (word) { probe.textContent = word; widest = Math.max(widest, probe.offsetWidth); });
     t.removeChild(probe);
-    if (widest > avail) t.style.fontSize = Math.floor(parseFloat(getComputedStyle(t).fontSize) * avail / widest) + 'px';
+    if (widest > avail) t.style.fontSize = Math.floor(parseFloat(getComputedStyle(t).fontSize) * avail * 0.95 / widest) + 'px';
   }
   window.addEventListener('resize', function () { if (!poster.hidden) fitTitle(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!poster.hidden) fitTitle(); });
   function stripHash() {
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
